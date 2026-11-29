@@ -9,8 +9,8 @@ Gem::Specification.new do |spec|
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 3.0"
 
-  spec.summary       = "A Jekyll Liquid tag for clickable hex color copy buttons and paint swatches"
-  spec.description   = "Renders clickable buttons and swatches to copy hex colors to clipboard. Automatically selects black or white text using WCAG contrast math. Includes custom SVG icons, no dependencies."
+  spec.summary       = "A Jekyll Liquid tag for clickable color copy buttons and paint swatches"
+  spec.description   = "Renders keyboard-accessible buttons and swatches that copy a color (hex, rgb(), hsl() or a CSS color name) to the clipboard. Picks black or white text by WCAG contrast ratio. Includes its own SVG icons, no extra dependencies."
   spec.homepage      = "https://jasonchance.com/projects/jekyll-color-copy-tag/"
   spec.metadata = {
     "homepage_uri"    => "https://jasonchance.com/projects/jekyll-color-copy-tag/",

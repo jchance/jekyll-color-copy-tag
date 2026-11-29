@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    jekyll-color-copy-tag (1.0.5)
+    jekyll-color-copy-tag (1.1.0)
       jekyll (>= 3.5, < 5)
 
 GEM
