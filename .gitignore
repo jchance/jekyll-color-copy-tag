@@ -1,5 +1,4 @@
 *.gem
-*.gemspec
 .bundle/
 vendor/bundle/
 .DS_Store
@@ -14,3 +13,4 @@ build/
 *.rbc
 .ruby-version
 .ruby-gemset
+Gemfile.lock
