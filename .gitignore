@@ -1,5 +1,4 @@
 *.gem
-*.gemspec
 .bundle/
 vendor/bundle/
 .DS_Store
