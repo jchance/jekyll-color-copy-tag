@@ -2,6 +2,8 @@ module Jekyll
   module ColorCopyTag
     # The page-level pieces the buttons need: a visually hidden live region,
     # its CSS, and one delegated click handler. Emitted once per rendered page.
+    # The script avoids "&" because kramdown escapes it when the tag sits inside
+    # a paragraph, which would break the code.
     module Assets
       STYLE = <<~CSS.freeze
         .color-copy-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
@@ -38,13 +40,14 @@ module Jekyll
               ok = false;
             }
             document.body.removeChild(area);
-            if (previous && previous.focus) previous.focus();
+            if (previous) { if (previous.focus) previous.focus(); }
             return ok;
           }
 
           function copyText(text) {
-            var clip = window.navigator && window.navigator.clipboard;
-            if (clip && typeof clip.writeText === 'function' && window.isSecureContext !== false) {
+            var clip = window.navigator ? window.navigator.clipboard : null;
+            var canAsync = clip ? typeof clip.writeText === 'function' : false;
+            if (canAsync ? window.isSecureContext !== false : false) {
               try {
                 return clip.writeText(text).catch(function () {
                   if (!legacyCopy(text)) throw new Error('Copy failed');
@@ -66,7 +69,7 @@ module Jekyll
             var label = button.querySelector('.color-copy-label');
             window.clearTimeout(button.__colorCopyTimer);
             if (saved.style === null) { button.removeAttribute('style'); } else { button.setAttribute('style', saved.style); }
-            if (icon && saved.iconHTML !== null) icon.innerHTML = saved.iconHTML;
+            if (icon) { if (saved.iconHTML !== null) icon.innerHTML = saved.iconHTML; }
             if (label) {
               label.innerHTML = saved.labelHTML;
               if (saved.labelStyle === null) { label.removeAttribute('style'); } else { label.setAttribute('style', saved.labelStyle); }
@@ -108,8 +111,9 @@ module Jekyll
 
           document.addEventListener('click', function (event) {
             var target = event.target;
-            var button = target && target.closest ? target.closest('[data-color-copy-button]') : null;
-            if (!button || button.disabled) return;
+            var button = target ? (target.closest ? target.closest('[data-color-copy-button]') : null) : null;
+            if (!button) return;
+            if (button.disabled) return;
             var text = button.getAttribute('data-color');
             if (!text) return;
             copyText(text).then(function () {

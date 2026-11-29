@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Clicking twice within the feedback timeout no longer leaves the button stuck on "Copied".
 - A missing or blocked `navigator.clipboard` no longer throws before the error handler. Failure is shown and announced.
 - Two unused `data-copy-icon` / `data-copied-icon` attributes are no longer emitted on every button.
+- The script is written without `&` characters, because kramdown escapes `&&` when the tag sits in a paragraph, which breaks the code.
 - Tests now run (they called a module as a class and checked a class name the code never emitted).
 
 ### Packaging

@@ -236,3 +236,19 @@ class ColorCopyTagTest < Minitest::Test
     end
   end
 end
+
+class ColorCopyMarkdownTest < Minitest::Test
+  include ColorCopyTestHelper
+
+  # The tag is usually used mid-paragraph in Markdown. Kramdown must not alter the script.
+  def test_script_survives_kramdown_in_a_paragraph
+    require "kramdown"
+    out = tag("'#0D2B45'")
+    script = out[%r{<script>(.*)</script>}m, 1]
+    html = Kramdown::Document.new("Some text #{out} more text.").to_html
+    built = html[%r{<script>(.*?)</script>}m, 1]
+    refute_nil built
+    refute_includes built, "&amp;"
+    assert_equal script.gsub(/\s+/, ""), built.gsub(/\s+/, "").gsub('"></path>', '"/>')
+  end
+end
